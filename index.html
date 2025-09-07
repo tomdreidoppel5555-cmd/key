@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>LaviNova — Secure Access</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script defer src="firebase-config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">
+      <img src="assets/logo.svg" alt="LaviNova Logo"/>
+      <h1>LaviNova</h1>
+    </div>
+    <nav>
+      <a href="admin.html" class="btn-outline">Admin</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Willkommen bei LaviNova</h2>
+      <p>Einfach Key eingeben und starten – schnell, sicher, modern.</p>
+      <div id="setupAlert" class="alert hidden"></div>
+    </section>
+
+    <section class="card">
+      <h3>Key einlösen</h3>
+      <form id="redeemForm">
+        <label for="keyInput">Dein Key</label>
+        <input id="keyInput" type="text" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="one-time-code" required />
+        <button type="submit" class="btn-primary">Einlösen</button>
+      </form>
+      <div id="redeemMsg" class="muted"></div>
+    </section>
+
+    <section class="card">
+      <h3>Login</h3>
+      <div class="stack">
+        <input id="email" type="email" placeholder="E-Mail"/>
+        <input id="password" type="password" placeholder="Passwort"/>
+        <div class="row">
+          <button id="loginEmail" class="btn">Login</button>
+          <button id="registerEmail" class="btn-outline">Registrieren</button>
+        </div>
+        <button id="loginGoogle" class="btn-ghost">Mit Google anmelden</button>
+      </div>
+      <div id="userInfo" class="muted"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> LaviNova</span>
+    <a href="admin.html">Admin-Panel</a>
+  </footer>
+</body>
+</html>

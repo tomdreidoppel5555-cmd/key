@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>LaviNova — Admin</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script defer src="firebase-config.js"></script>
+  <script defer src="admin.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">
+      <img src="assets/logo.svg" alt="LaviNova Logo"/>
+      <h1>Admin</h1>
+    </div>
+    <nav>
+      <a href="index.html" class="btn-outline">Zurück</a>
+      <button id="logoutBtn" class="btn-ghost">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h3>Admin Login</h3>
+      <div class="stack">
+        <input id="aEmail" type="email" placeholder="E-Mail"/>
+        <input id="aPassword" type="password" placeholder="Passwort"/>
+        <div class="row">
+          <button id="aLogin" class="btn">Login</button>
+          <button id="aGoogle" class="btn-outline">Google</button>
+        </div>
+      </div>
+      <div id="roleInfo" class="muted"></div>
+      <div id="adminAlert" class="alert hidden"></div>
+    </section>
+
+    <section id="adminPanel" class="grid two hidden">
+      <div class="card">
+        <h3>Keys erstellen</h3>
+        <div class="stack">
+          <input id="qty" type="number" min="1" max="1000" value="10" />
+          <input id="plan" type="text" placeholder="Plan (z. B. basic, pro)" />
+          <input id="days" type="number" min="1" max="3650" value="30" />
+          <button id="createKeys" class="btn-primary">Erstellen</button>
+          <div id="createMsg" class="muted"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Keys</h3>
+        <div class="stack">
+          <div class="row">
+            <input id="search" type="text" placeholder="Suche Code/Status"/>
+            <button id="refreshKeys" class="btn">Aktualisieren</button>
+          </div>
+          <div id="keysTable" class="table"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Statistiken</h3>
+        <ul id="stats" class="stats"></ul>
+      </div>
+
+      <div class="card">
+        <h3>Einstellungen</h3>
+        <p class="muted">Stripe Checkout und Webhooks via Cloud Functions. Siehe README.</p>
+        <a class="btn-outline" href="https://dashboard.stripe.com/test/apikeys" target="_blank" rel="noreferrer">Stripe Keys</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> LaviNova — Admin</span>
+  </footer>
+</body>
+</html>

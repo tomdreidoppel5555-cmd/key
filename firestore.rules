@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Jeder eingeloggte Nutzer darf sein eigenes User-Dokument lesen/schreiben
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+    // Admin-Rolle prüfen über users/{uid}.role == 'admin'
+    function isAdmin() {
+      return request.auth != null &&
+             exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+             get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    // Keys: Nur Admin darf schreiben/lesen alle. Benutzer dürfen zum Einlösen lesen (code-Abfrage clientseitig, ok).
+    match /keys/{id} {
+      allow read: if request.auth != null; // Lesen erlaubt um Key zu finden (alternativ: nur via Functions)
+      allow create, update, delete: if isAdmin();
+    }
+    // Redeems nur anlegen wenn eingelöst wird (eingeloggt)
+    match /redeems/{id} {
+      allow create: if request.auth != null;
+      allow read: if isAdmin();
+      allow delete: if isAdmin();
+      allow update: if false;
+    }
+    // Optional: Settings nur Admin
+    match /settings/{id} {
+      allow read, write: if isAdmin();
+    }
+  }
+}
